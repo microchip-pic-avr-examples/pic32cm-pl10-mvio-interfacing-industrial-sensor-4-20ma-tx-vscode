@@ -3,15 +3,15 @@
     "category": "com.microchip.ide.project",
     "content": {
         "metaDataVersion": "1.3.0",
-        "name": "com.microchip.mcu.[IDE_NAME_HERE].project.pic32cm6408pl10048-mvio-4-20ma-currentloop-transmitter-vscode",
-        "version": " ",
-        "displayName": "",
+        "name": "com.microchip.mcu.project.pic32cm6408pl10048-mvio-4-20ma-currentloop-transmitter-vscode",
+        "version": "1.0.0",
+        "displayName": "Interfacing Industrial sensors with 4-20mA current loop transmitter using MVIO in the PIC32CM PL10 Microcontroller Family ",
         "projectName": "pic32cm6408pl10048-mvio-4-20ma-currentloop-transmitter-vscode",
         "shortDescription": "This code example demonstrates how the PIC32CM PL10 microcontrollers5V toleranceandMulti-Voltage I/O (MVIO)feature enable direct interfacing with both a temperature sensor and a 420 mA industrial sensor.",
         "ide": [
             {
                 "name": "MPLAB X",
-                "semverRange": ">=6.25.0"
+                "semverRange": ">=6.30.0"
             },
             {
                 "name": "MPLAB-VSCODE",
@@ -25,12 +25,12 @@
             }
         ],
         "dfp": {
-            "name": "",
-            "semverRange": ""
+            "name": "PIC32CM-PL_DFP",
+            "semverRange": "^1.0.313"
         },
         "configurator": {
-            "name": "",
-            "semverRange": ""
+            "name": "MCC",
+            "semverRange": "^5.8.3"
         },
         "device": [
             {
@@ -45,8 +45,23 @@
             }
         ],
         "author": "Usha G",
-        "peripherals": [],
-        "keywords": [],
+        "peripherals": [
+            "UART",
+            "SERCOM",
+            "ADC",
+            "RTC",
+            "EVSYS",
+            "Core"
+        ],
+        "keywords": [
+            "Harmony",
+            "MCC",
+            "Curiosity",
+            "Curiosity Nano",
+            "Sensor",
+            "Current Control",
+            "Current Measurement"
+        ],
         "additionalData": {
             "longDescription": {
                 "metaDataVersion": "1.0.0",
