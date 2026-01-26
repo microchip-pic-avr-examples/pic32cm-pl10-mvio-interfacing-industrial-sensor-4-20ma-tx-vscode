@@ -91,7 +91,7 @@ The transmitter application firmware is developed on the PIC32CM6408PL10048 micr
 
 The microcontroller peripherals—ADC, RTC, DMAC, SERCOM1-USART, SERCOM0-SPI, MVIO, Event System, and Sleep Modes—are used to implement the transmitter firmware for the application. 
 
-RTC peripheral is configured to generate an interrupt every 500 ms, which is used as a trigger for the ADC to start the measurement. Using the Event System module, the RTC peripheral interrupt is configured as an event generator for the ADC peripheral to start sensor data measurement. The ADC peripheral is configured in Single-Ended mode with a sampling frequency of 180 kHz. The analog output from the temperature sensor is measured by the ADC and converted into a corresponding digital value. The DMAC module transmits the ADC conversion result to the SPI data buffer. 
+RTC peripheral is configured to generate an interrupt every 10s, which is used as a trigger for the ADC to start the measurement. Using the Event System module, the RTC peripheral interrupt is configured as an event generator for the ADC peripheral to start sensor data measurement. The ADC peripheral is configured in Single-Ended mode with a sampling frequency of 180 kHz. The analog output from the temperature sensor is measured by the ADC and converted into a corresponding digital value. The DMAC module transmits the ADC conversion result to the SPI data buffer. 
 
 SERCOM0 is configured as an SPI Master with a frequency of 1 MHz and is used to transmit the processed sensor data to the 12-bit DAC module on the EV34C35A board. SERCOM1 is configured as a USART module with a baud rate of 115200 and is used to print the measured temperature sensor data on the terminal window of Data Visualizer. 
  
@@ -99,6 +99,10 @@ Using the MVIO interface, the SPI I/O pins are powered by 3.3V through the VDDIO
 	
 ## Application Flow Diagram
 
+<p align="center">
+<img width=auto height=auto src="images/flowdiagram.png">
+<br>Figure 3: Application Flow Diagram<br>
+</p>
 
 ## MPLAB Data Visualizer
 
@@ -115,6 +119,21 @@ Connect the hardware as outlined in the Hardware Setup section. For this demonst
 5. Test messages will begin to appear in the terminal window once the firmware is loaded onto the microcontroller. 
 	
 ## Demo Operation
+As described in the previous section, the MPLAB Data Visualizer tool is required to display data in the terminal window. 
+
+By default, the MCU operates in sleep mode, and its status is displayed in the terminal window. 
+<p align="center">
+<img width=auto height=auto src="images/demoOperation1.png">
+<br>Figure 4: MCU in Sleep mode<br>
+</p>
+
+Every 10 seconds, the device wakes up to measure the temperature. Based on the measured temperature, the current flowing through the loop is adjusted by setting the appropriate DAC value. 
+
+Upon waking, a message is displayed in the terminal window, showing the temperature reading and the corresponding DAC value. 
+<p align="center">
+<img width=auto height=auto src="images/demoOperation2.png">
+<br>Figure 2:<br> Temperature and DAC value displayed on terminal window
+</p>
 	
 As described in the previous section, the MPLAB Data Visualizer tool is required to display data in the terminal window. 
 	
