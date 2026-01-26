@@ -60,71 +60,71 @@ The EV34C35A is a DAC-Based 4-20 mA Current Loop Evaluation Board is designed to
 	 
 ## Software Used
 
-- MPLAB® X IDE 6.30 or newer(http://www.microchip.com/mplab/mplab-x-ide)
-- MPLAB® XC32 Compiler 5.00 or newer (http://www.microchip.com/mplab/compilers)
-- MPLAB® Harmony v3 v5.8.2 (https://www.microchip.com/en-us/tools-resources/configure/mplab-harmony)
-- MPLAB® Code Configurator (MCC) 5.6.3 or newer (https://www.microchip.com/mplab/mplab-code-configurator)
-- MPLAB® Tools for VS Code® v1.2.0 or newer (https://www.microchip.com/en-us/tools-resources/develop/mplab-tools-vs-code)
-- MPLAB® Data Visualizer v1.5.2195 or newer (https://www.microchip.com/en-us/tools-resources/debug/mplab-data-visualizer)
-- Microchip PIC32CM-PL Series Device Support v1.0.313 or newer (https://packs.download.microchip.com/)
+- [MPLAB® X IDE 6.30](http://www.microchip.com/mplab/mplab-x-ide) or newer
+- [MPLAB® XC32 Compiler 5.00](http://www.microchip.com/mplab/compilers) or newer
+- [MPLAB® Harmony v5.8.2](https://www.microchip.com/en-us/tools-resources/configure/mplab-harmony)
+- [MPLAB® Code Configurator (MCC) v5.6.3](https://www.microchip.com/mplab/mplab-code-configurator) or newer
+- MPLAB® Tools for VS Code® v1.2.0(https://www.microchip.com/en-us/tools-resources/develop/mplab-tools-vs-code) or newer
+- [MPLAB® Data Visualizer v1.5.2195](https://www.microchip.com/en-us/tools-resources/debug/mplab-data-visualizer) or newer
+- [Microchip PIC32CM-PL Series Device Support v1.0.313](https://packs.download.microchip.com/) or newer
 - CSP v3.25.0
 - MCC Core v5.8.3
 
 ## Hardware Setup
 
-The following table explains the connections between PIC32CM6408PL10048 Curiosity Nano mounted on Curisoity Nano Base board for clicks and EV34C35A board. 
+The following table explains the connections between PIC32CM6408PL10048 Curiosity Nano mounted on the Curisoity Nano Base board for Click boards and on the EV34C35A board. 
 
-|PIC32CM6408PL10048 Cnano board| Header J2 on EV34C35A board|
+|PIC32CM6408PL10048 Cnano Board| Header J2 on EV34C35A Board|
 |:---------------:|:---------:|
-|PA10(SDO)|Pin 8 (SDI)|
-|PA11(SCK)|Pin 7 (SCK)|
-|PA08(GPIO)|Pin 5 (CS1)|
+|PA10 (SDO)|Pin 8 (SDI)|
+|PA11 (SCK)|Pin 7 (SCK)|
+|PA08 (GPIO)|Pin 5 (CS1)|
 |GND|Pin 3 (GND)|
 	
-Since the ICs on EV34C35A board are powered by 3.3V, the SPI pins of the PIC32CM6408PL10048 device, used for interfacing the 12-bit DAC module on the EV34C35A board, are powered by 3.3V through the VDDIO2 pin. The voltage regulator on the EV34C35A board generates 3.3V is used to power VDDIO2 pin of the PIC32CM6408PL10048 device. 
+Since the ICs on the EV34C35A board are powered by 3.3V, the SPI pins of the PIC32CM6408PL10048 device, used for interfacing the 12-bit DAC module on the EV34C35A board, are powered by 3.3V through the VDDIO2 pin. The voltage regulator on the EV34C35A board generates 3.3V and is used to power the VDDIO2 pin of the PIC32CM6408PL10048 device. 
 
-Note: Before powering the SPI pins through the VDDIO2 pin, ensure that resistor R110 is removed from the Curiosity Nano board. Failure to remove this resistor may result in permanent damage to the board.
+**Note:** Before powering the SPI pins through the VDDIO2 pin, ensure that resistor R110 is removed from the Curiosity Nano board. Failure to remove this resistor may result in permanent damage to the board.
 
 ## Firmware Implementation
 
 The transmitter application firmware is developed on the PIC32CM6408PL10048 microcontroller and generated using MCC Harmony and MPLAB tools for VS Code. Additionally, the firmware is generated using MPLAB X IDE.  
 
-The microcontroller peripherals—ADC, RTC, DMAC, SERCOM1-USART, SERCOM0-SPI, MVIO, Event System, and Sleep Modes—are used to implement the transmitter firmware for the application. 
+The microcontroller peripherals—ADC, RTC, DMAC, SERCOM1-USART, SERCOM0-SPI, MVIO, Event System, and sleep modes are used to implement the transmitter firmware for the application. 
 
-RTC peripheral is configured to generate an interrupt every 10s, which is used as a trigger for the ADC to start the measurement. Using the Event System module, the RTC peripheral interrupt is configured as an event generator for the ADC peripheral to start sensor data measurement. The ADC peripheral is configured in Single-Ended mode with a sampling frequency of 180 kHz. The analog output from the temperature sensor is measured by the ADC and converted into a corresponding digital value. The DMAC module transmits the ADC conversion result to the SPI data buffer. 
+The Real Time Clock (RTC) peripheral is configured to generate an interrupt every 10s, which is used as a trigger for the ADC to start the measurement. Using the Event System module, the RTC peripheral interrupt is configured as an event generator for the ADC peripheral to start sensor data measurement. The ADC peripheral is configured in Single-Ended mode with a sampling frequency of 180 kHz. The analog output from the temperature sensor is measured by the ADC and converted into a corresponding digital value. The Direct Memory Access Controller (DMAC) module transmits the ADC conversion result to the SPI data buffer. 
 
-SERCOM0 is configured as an SPI Master with a frequency of 1 MHz and is used to transmit the processed sensor data to the 12-bit DAC module on the EV34C35A board. SERCOM1 is configured as a USART module with a baud rate of 115200 and is used to print the measured temperature sensor data on the terminal window of Data Visualizer. 
+SERCOM0 is configured as an SPI host with a frequency of 1 MHz and is used to transmit the processed sensor data to the 12-bit DAC module on the EV34C35A board. SERCOM1 is configured as a Universal Synchronous Asynchronous Receiver Transmitter (USART) module with a baud rate of 115200 and is used to print the measured temperature sensor data on the terminal window of the Data Visualizer. 
  
-Using the MVIO interface, the SPI I/O pins are powered by 3.3V through the VDDIO2 pin. Standby sleep mode is enabled in the application to place the device into a low-power state whenever the microcontroller is idle and not measuring temperature sensor data, and it wakes up from sleep to an RTC interrupt. 
+Using the MVIO interface, the SPI I/O pins are powered by 3.3V through the VDDIO2 pin. Standby sleep mode is enabled in the application to place the device into a low-power state whenever the microcontroller is idle and not measuring temperature sensor data. The device wakes from sleep in response to an RTC interrupt. 
 	
 ## Application Flow Diagram
 
 <p align="center">
 <img width=auto height=auto src="images/flowdiagram.png">
-<br>Figure 3: Application Flow Diagram<br>
+<br>**Figure 3:** Application Flow Diagram<br>
 </p>
 
-## MPLAB Data Visualizer
+## MPLAB® Data Visualizer
 
-Connect the hardware as outlined in the Hardware Setup section. For this demonstration, the MPLAB Data Visualizer software tool is required. Please follow the steps below to open the terminal window in MPLAB Data Visualizer: 
+Connect the hardware as outlined in the Hardware Setup section. For this demonstration, the MPLAB Data Visualizer software tool is required. Please follow the steps below to open the terminal window in the MPLAB Data Visualizer: 
 
-1. Launch the standalone MPLAB Data Visualizer application. 
+1. Launch the stand-alone MPLAB Data Visualizer application. 
 
-2. Click the "Connections" tab located at the top left of the Data Visualizer interface. 
+2. Click the **Connections** tab located at the top left of the Data Visualizer interface. 
 
-3. Select the appropriate PIC32CM6408PL10 Cnano Board where the firmware is loaded, and open the COM port settings window. By default, the baud rate is set to 9600; please change it to 115200. 
+3. Select the appropriate PIC32CM6408PL10 Cnano Board where the firmware is loaded, and open the COM port settings window. By default, the baud rate is set to 9600; change it to 115200. 
 
-4. Click the right-aligned symbol on the COM tab. In the pop-up window, select the “Send to Terminal” option, then close the pop-up window. 
+4. Click the right-aligned symbol on the COM tab. In the pop-up window, select the Send to Terminal option, then close the pop-up window. 
 
 5. Test messages will begin to appear in the terminal window once the firmware is loaded onto the microcontroller. 
 	
 ## Demo Operation
 As described in the previous section, the MPLAB Data Visualizer tool is required to display data in the terminal window. 
 
-By default, the MCU operates in sleep mode, and its status is displayed in the terminal window. 
+By default, the MCU operates in a sleep mode, and its status is displayed in the terminal window. 
 <p align="center">
 <img width=auto height=auto src="images/demoOperation1.png">
-<br>Figure 4: MCU in Sleep mode<br>
+<br>**Figure 4:** MCU in Sleep Mode<br>
 </p>
 
 Every 10 seconds, the device wakes up to measure the temperature. Based on the measured temperature, the current flowing through the loop is adjusted by setting the appropriate DAC value. 
@@ -132,14 +132,12 @@ Every 10 seconds, the device wakes up to measure the temperature. Based on the m
 Upon waking, a message is displayed in the terminal window, showing the temperature reading and the corresponding DAC value. 
 <p align="center">
 <img width=auto height=auto src="images/demoOperation2.png">
-<br>Figure 2:<br> Temperature and DAC value displayed on terminal window
+<br>**Figure 5:** Temperature and DAC Values Displayed on Terminal Window<br>
 </p>
-	
-As described in the previous section, the MPLAB Data Visualizer tool is required to display data in the terminal window. 
-	
+		
 ## Conclusion
 
-This code example demonstrates the usage of the MVIO feature of the PIC32CM PL10 microcontroller family by configuring these pins as serial communication pins for communication with an external IC module, powered at a different voltage (VDDIO2) than the operating voltage supplied to the PIC32CM6408PL10048 microcontroller, without the need for an external level shifter. The 5V operation and integrated MVIO interface of the PIC32CM PL10 microcontroller family are highly beneficial in industrial sensor applications, as they offer enhanced immunity to interference, improved signal transmission stability, and reduced BOM cost for end products by eliminating the need for an on-board level shifter IC. 
+This code example demonstrates the usage of the MVIO feature of the PIC32CM PL10 microcontroller family by configuring the presented pins as serial communication pins for communication with an external IC module, powered at a different voltage (VDDIO2) than the operating voltage supplied to the PIC32CM6408PL10048 microcontroller, without the need for an external level shifter. The 5V operation and integrated MVIO interface of the PIC32CM PL10 microcontroller family are highly beneficial in industrial sensor applications, as they offer enhanced immunity to interference, improved signal transmission stability, and reduced BOM cost for end products by eliminating the need for an on-board level shifter IC. 
 
  
 
