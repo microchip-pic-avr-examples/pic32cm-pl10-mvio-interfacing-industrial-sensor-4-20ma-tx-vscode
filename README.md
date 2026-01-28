@@ -8,11 +8,11 @@
    </picture>
 </a>
 
-# Interfacing Industrial sensors with 4-20mA current loop transmitter using MVIO in the PIC32CM PL10 Microcontroller Family 
+# Interfacing Industrial sensors with 4-20mA current loop transmitter using MVIO in the ARM® Cortex®-M0+ Based PIC32CM PL10 Microcontroller Family 
 
 ## Introduction 
 
-Microcontrollers operating with 5V power supply offers enhanced immunity to interference and improved signal transmission stability, while maintaining low power consumption. These features make them highly suitable for industrial control and automation applications, particularly for use with analog sensors, operating at 5V, in high-interference environments. Additionally, to transmit the processed sensor data over a long distance and without interference, the 4–20 mA current loop is by far the dominant standard in the industrial segment. To minimize power consumption, the ICs used in current loop transmitter circuitry are usually powered by 3.3V. Therefore, to interface 5V sensors with a 4–20 mA current loop transmitter, a voltage level shifter is needed. The PIC32CM-PL10 microcontroller family is well-suited for these applications, as the on-chip Multi-Voltage I/O (MVIO) interface capability allows a subset of the I/O pins to be powered by a different I/O voltage domain, namely VDDIO2. Thereby, the MVIO feature eliminates the need for having external level shifters when interfacing the microcontroller with external ICs. 
+Microcontrollers operating with 5V power supply offers enhanced immunity to interference and improved signal transmission stability, while maintaining low power consumption. These features make them highly suitable for industrial control and automation applications, particularly for use with analog sensors, operating at 5V, in high-interference environments. Additionally, to transmit the processed sensor data over a long distance and without interference, the 4–20 mA current loop is by far the dominant standard in the industrial segment. To minimize power consumption, the ICs used in current loop transmitter circuitry are usually powered by 3.3V. Therefore, to interface sensors and microcontrollers operating at 5V with a 4–20 mA current loop transmitter, a voltage level shifter is typically needed. The PIC32CM-PL10 microcontroller family is well-suited for these applications, as the on-chip Multi-Voltage I/O (MVIO) interface capability eliminates the need for external level shifters when interfacing the microcontroller with external ICs. It allows a subset of the I/O pins to be powered by a different I/O voltage domain, namely VDDIO2. Thus, the serial interface pins of the microcontroller used for interfacing with a 4–20 mA current loop transmitter can be powered by 3.3V through the VDDIO2 pin. 
 
 The PIC32CM PL10 family is built on the ARM® Cortex®-M0+ core, delivering efficient performance and low power consumption for embedded applications. This product family operates with up to 5V supply and features MVIO interface with multiple I/O pins powered by an alternative VDD pin. This capability allows direct interfacing with external ICs that operate at different voltage levels, without the need for external level shifters. As a result, hardware design is simplified and overall system costs are reduced.  
 
@@ -72,9 +72,10 @@ The EV34C35A is a DAC-Based 4-20 mA Current Loop Evaluation Board is designed to
 
 ## Hardware Setup
 
-The following table explains the connections between PIC32CM6408PL10048 Curiosity Nano mounted on the Curisoity Nano Base board for Click boards and on the EV34C35A board. The PIC16F17146 Curiosity Nano board is utilized as the receiver. For detailed instructions, please refer to the Hardware Setup and Hardware Connection sections in the [PIC16F17146-4-20mA-receiver-mplab GitHub code example](https://github.com/microchip-pic-avr-examples/pic16f17146-4-20-mA-receiver-mplab-mcc).
- 
+**Connections between the PIC32CM6408PL10048 Transmitter and the EV34C35A Board**
 
+The following table explains the connections between PIC32CM6408PL10048 Curiosity Nano mounted on the Curisoity Nano Base board for Click boards and on the EV34C35A board. The PIC16F17146 Curiosity Nano board is utilized as the receiver.
+ 
 |PIC32CM6408PL10048 Cnano Board| Header J2 on EV34C35A Board|
 |:---------------:|:---------:|
 |PA10 (SDO)|Pin 8 (SDI)|
@@ -86,13 +87,22 @@ Since the ICs on the EV34C35A board are powered by 3.3V, the SPI pins of the PIC
 
 **Note:** Before powering the SPI pins through the VDDIO2 pin, ensure that resistor R110 is removed from the Curiosity Nano board. Failure to remove this resistor may result in permanent damage to the board.
 
+**Connections between the PIC16F17146 Receiver and the EV34C35A Board**
+
+The PIC16F17146 Curiosity Nano board is installed on the Curiosity Nano Baseboard. The Boost Click module is placed in slot 1, while the Proto Click module, configured with a resistor circuit, is placed in slot 2 of the Curiosity Nano Baseboard. INT2 and AN3 pins on the Curiosity Nano Baseboard are connected using a jumper cable.
+
+The VOUT pin of the Boost Click module is connected to the positive terminal of the EV34C35A board. To establish a common ground, the GND connections are shorted. One end of the Proto Click module is connected to the negative terminal of the EV34C35A board.
+
+**Note:**
+It is recommended to use separate power sources, such as two independent USB power adapters or power banks, for each board. This approach helps prevent the formation of a common ground between the transmitter and receiver.
+
 ## Firmware Implementation
 
 The transmitter application firmware is developed on the PIC32CM6408PL10048 microcontroller and generated using MCC Harmony and MPLAB tools for VS Code. Additionally, the firmware is generated using MPLAB X IDE.  
 
-The microcontroller peripherals—ADC, RTC, DMAC, SERCOM1-USART, SERCOM0-SPI, MVIO, Event System, and sleep modes are used to implement the transmitter firmware for the application. 
+The microcontroller peripherals—ADC, RTC, SERCOM1-USART, SERCOM0-SPI, MVIO, Event System, and sleep modes are used to implement the transmitter firmware for the application. 
 
-The Real Time Clock (RTC) peripheral is configured to generate an interrupt every 10s, which is used as a trigger for the ADC to start the measurement. Using the Event System module, the RTC peripheral interrupt is configured as an event generator for the ADC peripheral to start sensor data measurement. The ADC peripheral is configured in Single-Ended mode with a sampling frequency of 180 kHz. The analog output from the temperature sensor is measured by the ADC and converted into a corresponding digital value. The Direct Memory Access Controller (DMAC) module transmits the ADC conversion result to the SPI data buffer. 
+The Real Time Clock (RTC) peripheral is configured to generate an interrupt every 10s, which is used as a trigger for the ADC to start the measurement. Using the Event System module, the RTC peripheral interrupt is configured as an event generator for the ADC peripheral to start sensor data measurement. The ADC peripheral is configured in Single-Ended mode with a sampling frequency of 180 kHz. The analog output from the temperature sensor is measured by the ADC and converted into a corresponding digital value. 
 
 SERCOM0 is configured as an SPI host with a frequency of 1 MHz and is used to transmit the processed sensor data to the 12-bit DAC module on the EV34C35A board. SERCOM1 is configured as a Universal Synchronous Asynchronous Receiver Transmitter (USART) module with a baud rate of 115200 and is used to print the measured temperature sensor data on the terminal window of the Data Visualizer. 
  
