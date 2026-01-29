@@ -72,6 +72,11 @@ The EV34C35A is a DAC-Based 4-20 mA Current Loop Evaluation Board is designed to
 
 ## Hardware Setup
 
+<p align="center">
+  <img width=auto height=auto src="images/hardwareSetup.png">
+  <br>Figure 3: Hardware Setup<br>
+</p>
+
 **Connections between the PIC32CM6408PL10048 Transmitter and the EV34C35A Board**
 
 The following table explains the connections between PIC32CM6408PL10048 Curiosity Nano mounted on the Curisoity Nano Base board for Click boards and on the EV34C35A board. The PIC16F17146 Curiosity Nano board is utilized as the receiver.
@@ -112,7 +117,7 @@ Using the MVIO interface, the SPI I/O pins are powered by 3.3V through the VDDIO
 
 <p align="center">
 <img width=auto height=auto src="images/flowdiagram.png">
-<br>Figure 3: Application Flow Diagram<br>
+<br>Figure 4: Application Flow Diagram<br>
 </p>
 
 ## MPLAB® Data Visualizer
@@ -135,7 +140,7 @@ As described in the previous section, the MPLAB Data Visualizer tool is required
 By default, the MCU operates in a sleep mode, and its status is displayed in the terminal window. 
 <p align="center">
 <img width=auto height=auto src="images/demoOperation1.png">
-<br>Figure 4: MCU in Sleep Mode<br>
+<br>Figure 5: MCU in Sleep Mode<br>
 </p>
 
 Every 10 seconds, the device wakes up to measure the temperature. Based on the measured temperature, the current flowing through the loop is adjusted by setting the appropriate DAC value. 
@@ -143,8 +148,10 @@ Every 10 seconds, the device wakes up to measure the temperature. Based on the m
 Upon waking, a message is displayed in the terminal window, showing the temperature reading and the corresponding DAC value. 
 <p align="center">
 <img width=auto height=auto src="images/demoOperation2.png">
-<br>Figure 5: Temperature and DAC Values Displayed on Terminal Window<br>
+<br>Figure 6: Temperature and DAC Values Displayed on Terminal Window<br>
 </p>
+
+The data transmitted from the transmitter is also displayed on the receiver. For further information on viewing the data on the receiver, please refer to the Demo Operation section of the [4-20mA Current Loop Receiver code example](https://github.com/microchip-pic-avr-examples/pic16f17146-4-20-mA-receiver-mplab-mcc)
 
 		
 ## Conclusion
