@@ -40,7 +40,7 @@ Additionally, the EV34C35A DAC-Based 4–20 mA Current Loop evaluation board is 
 
 ### 4–20 mA Receiver 
 
-In this code example, the PIC16F17146 Curiosity Nano board functions as the receiver. For more details on the receiver part, refer to the [4–20 mA Current Loop Receiver code example]((https://github.com/microchip-pic-avr-examples/pic16f17146-4-20-mA-receiver-mplab-mcc))..
+In this code example, the PIC16F17146 Curiosity Nano board functions as the receiver. For more details on the receiver part, refer to the [4–20 mA Current Loop Receiver code example]((https://github.com/microchip-pic-avr-examples/pic16f17146-4-20-mA-receiver-mplab-mcc)).
  
 ## Hardware Used
 
@@ -166,14 +166,15 @@ All peripheral and clock configurations for this example are generated using MPL
 | 6 | SERCOM1|Operation Mode - USART with internal clock<br>Baud Rate - 115200<br>Character Size - 8-bits|USART is used to display the data on terminal window|
 
 ## Pin Connection Table
-| Microcontroller Pin| Signal Description|
-| PA06| SHT AN SEL|
-| PA29| SHT_AN_RST|
-| PA08| SPI_CS (MVIO Pin)|
-| PA09| SPI_MISO (MVIO Pin)|
-| PA10| SPI_MOSI (MVIO Pin)|
-| PA11| SPI_SCK (MVIO Pin)|
-|
+| Microcontroller Pin |	Signal Description
+| --- | -------------------
+| PA06 | SHT AN SEL
+| PA29 | SHT_AN_RST
+| PA08 | SPI_CS (MVIO Pin)
+| PA09 | SPI_MISO (MVIO Pin)
+| PA10 | SPI_MOSI (MVIO Pin)
+| PA11 | SPI_SCK (MVIO Pin)
+
 ## Application Flow Diagram
 
 <p align="center">
