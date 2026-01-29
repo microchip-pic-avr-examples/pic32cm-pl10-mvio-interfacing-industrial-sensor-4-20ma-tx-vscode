@@ -36,7 +36,7 @@ This section outlines the implementation details for the code example, covering 
 ### 4-20mA Transmitter: 
 The PIC32CM6408PL10048 device serves as the main microcontroller and operates at 5V. The SHT-AN Click, featuring the SHT31 sensor, is used for temperature measurement and connects directly to an ADC input pin of the microcontroller. The Curiosity Nano Base for click boards offers expansion options for connecting both the microcontroller and the SHT-AN Click board. 
 
-Additionally, the EV34C35A DAC-Based 4–20 mA Current Loop evaluation board is integrated for reliable transmission of processed sensor data over longer distances. The 12-bit DAC module on the EV34C35A board receives the processed sensor data from the microcontroller through the SPI interface, which is then converted to an accurate 4–20 mA signal by the circuitry on the EV34C35A board. For more details about the operation of the EV34C35A board, refer to its user guide. Since the 12-bit DAC module operates at 3.3V while the PIC32CM6408PL10048 device operates at 5V, the configured SPI peripheral pins, supported by the MVIO interface, are powered externally with 3.3V through the VDDIO2 pin of the PIC32CM6408PL10048 device. With this configuration, the SPI peripheral pins on the PIC32CM6408PL10048 device operate at 3.3V and can interface directly with the 12-bit DAC module for the transmission of processed sensor data. 
+Additionally, the EV34C35A DAC-Based 4–20 mA Current Loop evaluation board is integrated for reliable transmission of processed sensor data over longer distances. The 12-bit DAC module on the EV34C35A board receives the processed sensor data from the microcontroller through the SPI interface, which is then converted to an accurate 4–20 mA signal by the circuitry on the EV34C35A board. For more details about the operation of the EV34C35A board, refer to its user guide - [EV34C35A User Guide](https://ww1.microchip.com/downloads/aemDocuments/documents/MSLD/ProductDocuments/UserGuides/50003613A.pdf). Since the 12-bit DAC module operates at 3.3V while the PIC32CM6408PL10048 device operates at 5V, the configured SPI peripheral pins, supported by the MVIO interface, are powered externally with 3.3V through the VDDIO2 pin of the PIC32CM6408PL10048 device. With this configuration, the SPI peripheral pins on the PIC32CM6408PL10048 device operate at 3.3V and can interface directly with the 12-bit DAC module for the transmission of processed sensor data. 
 
 ### 4-20mA Receiver: 
 
@@ -44,8 +44,8 @@ In this code example, the PIC16F17146 Curiosity Nano board functions as the rece
  
 ## Hardware Used
 
-- PIC32CM6408PL10048 Curiosity Nano Evaluation kit Board
-- Curiosity Nano Base for Click boards™ [(AC164162)](https://www.microchip.com/Developmenttools/ProductDetails/AC164162)
+- [PIC32CM6408PL10048 Curiosity Nano Evaluation kit Board](https://www.microchip.com/en-us/development-tool/EV10P22A)
+- Curiosity Nano Base for Click boards™ [(AC164162)](https://www.microchip.com/en-us/development-tool/AC164162)
 - EV34C35A Board (https://www.microchip.com/en-us/tools-resources/reference-designs/dac-based-4-20-ma-current-loop-reference-design)
 - SHT-AN Click (https://www.mikroe.com/sht-an-click)
 	 
@@ -86,20 +86,25 @@ The following table explains the connections between PIC32CM6408PL10048 Curiosit
 |PA10 (SDO)|Pin 8 (SDI)|
 |PA11 (SCK)|Pin 7 (SCK)|
 |PA08 (GPIO)|Pin 5 (CS1)|
-|GND|Pin 3 (GND)|
+|GND|Pin 2 (GND)|
+|VDDIO2|Pin 1 (3.3V)|
 	
 Since the ICs on the EV34C35A board are powered by 3.3V, the SPI pins of the PIC32CM6408PL10048 device, used for interfacing the 12-bit DAC module on the EV34C35A board, are powered by 3.3V through the VDDIO2 pin. The voltage regulator on the EV34C35A board generates 3.3V and is used to power the VDDIO2 pin of the PIC32CM6408PL10048 device. 
 
 **Note:** Before powering the SPI pins through the VDDIO2 pin, ensure that resistor R110 is removed from the Curiosity Nano board. Failure to remove this resistor may result in permanent damage to the board.
+<p align="center">
+  <img width=auto height=auto src="images/pl10Cnano.png">
+  <br>Figure 3: PIC32M6408PL10048 Curiosity Nano Board<br>
+</p>
 
 **Connections between the PIC16F17146 Receiver and the EV34C35A Board**
 
-The PIC16F17146 Curiosity Nano board is installed on the Curiosity Nano Baseboard. The Boost Click module is placed in slot 1, while the Proto Click module, configured with a resistor circuit, is placed in slot 2 of the Curiosity Nano Baseboard. INT2 and AN3 pins on the Curiosity Nano Baseboard are connected using a jumper cable.
+In the receiver application, the receiver performs two key functions. First, it senses the current flowing through the loop using the Proto Click module installed in slot 2. Second, it supplies power to the loop via the Boost Click module installed in slot 1.
 
-The VOUT pin of the Boost Click module is connected to the positive terminal of the EV34C35A board. To establish a common ground, the GND connections are shorted. One end of the Proto Click module is connected to the negative terminal of the EV34C35A board.
-
+The VOUT pin of the Boost Click module is connected to the positive terminal of the EV34C35A board. The ground connection is routed through the Proto Click module before reaching the ground terminal of the EV34C35A board.
+ 
 **Note:**
-It is recommended to use separate power sources, such as two independent USB power adapters or power banks, for each board. This approach helps prevent the formation of a common ground between the transmitter and receiver.
+It is recommended to use separate isolated power supplies, such as two independent USB power adapters or power banks, for each board. This approach helps prevent the formation of a common ground between the transmitter and receiver.
 
 ## Firmware Implementation
 
@@ -107,12 +112,43 @@ The transmitter application firmware is developed on the PIC32CM6408PL10048 micr
 
 The microcontroller peripherals—ADC, RTC, SERCOM1-USART, SERCOM0-SPI, MVIO, Event System, and sleep modes are used to implement the transmitter firmware for the application. 
 
-The Real Time Clock (RTC) peripheral is configured to generate an interrupt every 10s, which is used as a trigger for the ADC to start the measurement. Using the Event System module, the RTC peripheral interrupt is configured as an event generator for the ADC peripheral to start sensor data measurement. The ADC peripheral is configured in Single-Ended mode with a sampling frequency of 180 kHz. The analog output from the temperature sensor is measured by the ADC and converted into a corresponding digital value. 
+The Real Time Clock (RTC) peripheral is configured to generate an interrupt every 10s, which is used as a trigger for the ADC to start the measurement. Using the Event System module, the RTC peripheral interrupt is configured as an event generator for the ADC peripheral to start sensor data measurement. The ADC peripheral is configured in Single-Ended mode with a sampling frequency of 250 kHz. The analog output from the temperature sensor is measured by the ADC and converted into a corresponding digital value. 
 
 SERCOM0 is configured as an SPI host with a frequency of 1 MHz and is used to transmit the processed sensor data to the 12-bit DAC module on the EV34C35A board. SERCOM1 is configured as a Universal Synchronous Asynchronous Receiver Transmitter (USART) module with a baud rate of 115200 and is used to print the measured temperature sensor data on the terminal window of the Data Visualizer. 
  
 Using the MVIO interface, the SPI I/O pins are powered by 3.3V through the VDDIO2 pin. Standby sleep mode is enabled in the application to place the device into a low-power state whenever the microcontroller is idle and not measuring temperature sensor data. The device wakes from sleep in response to an RTC interrupt. 
-	
+
+The on-board LED of the PIC32CM6408PL10048 Curiosity Nano board is used to indicate the operating status of the transmitter device. When the LED is ON, the transmitter is in active mode. When the LED is OFF, the transmitter is in sleep mode.
+
+### Sensor Parameter to Current Conversion
+
+The conversion from temperature reading to DAC value is carried out using the following formula.
+
+`DAC_COUNT = (TEMP_READING-LOWEST_TEMP) * (DAC_COUNT_20mA- DAC_COUNT_4mA)/(HIGHEST_TEMP- LOWEST_TEMP) + DAC_COUNT_4mA`
+
+For this example,
+LOWEST_TEMP is set as 0 °C.
+HIGHEST_TEMP is set as 100 °C.
+
+*Note: If any other sensor is used at the transmitter side, remember to change macros in the “main.c” file according to the sensor and its range. This should match with the receiver firmware for correct operation.*
+<p align="center">
+<img width=auto height=auto src="images/temperature.png">
+</p>
+
+DAC_COUN20mA and DAC_COUNT4mA are the DAC values required to set 20 mA and 4 mA of current, respectively. The Transmitter Calibration section explains the procedure to find out these DAC values.
+
+### Transmitter Calibration
+
+To perform the calibration of the 4-20 mA transmitter click, determine the 4-20 mA EV34C35A board’s DAC register values corresponding to 4 mA and 20 mA current through the loop.
+
+First power the transmitter by connecting the Curiosity Nano board to the PC USB port. The loop side of the transmitter is powered from the loop. Make sure the loop has sufficient voltage required by EV34C35A Board. The loop can be powered either by a dc source or by a boost click of the current loop receiver.
+
+To calibrate the transmitter, try updating DAC values over the range of 0 to 4095. Use a multimeter to measure the current and record the DAC values for 4mA and 20mA of current. The respective DAC values are then used in the transmitter firmware.
+For the setup of this example, a DAC value of 135 for 4mA and a DAC value of 4000 for 20mA have been recorded. These values can vary depending on the cable type and length used.
+<p align="center">
+<img width=auto height=auto src="images/dacMaxMinValue.png">
+</p>
+
 ## Application Flow Diagram
 
 <p align="center">
@@ -128,7 +164,7 @@ Connect the hardware as outlined in the Hardware Setup section. For this demonst
 
 2. Click the **Connections** tab located at the top left of the Data Visualizer interface. 
 
-3. Select the appropriate PIC32CM6408PL10 Cnano Board where the firmware is loaded, and open the COM port settings window. By default, the baud rate is set to 9600; change it to 115200. 
+3. Select the appropriate PIC32CM6408PL10 Cnano Board where the firmware is loaded, and open the COM port settings window. Please ensure that the baud rate is set to 115200. 
 
 4. Click the right-aligned symbol on the COM tab. In the pop-up window, select the Send to Terminal option, then close the pop-up window. 
 
@@ -144,6 +180,7 @@ By default, the MCU operates in a sleep mode, and its status is displayed in the
 </p>
 
 Every 10 seconds, the device wakes up to measure the temperature. Based on the measured temperature, the current flowing through the loop is adjusted by setting the appropriate DAC value. 
+Additionally, the on-board LED of the PIC32CM6408PL10048 Curiosity Nano board blinks every 10 seconds. 
 
 Upon waking, a message is displayed in the terminal window, showing the temperature reading and the corresponding DAC value. 
 <p align="center">
