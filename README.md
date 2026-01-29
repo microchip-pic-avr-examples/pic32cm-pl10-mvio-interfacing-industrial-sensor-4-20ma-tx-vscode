@@ -12,51 +12,51 @@
 
 ## Introduction 
 
-Microcontrollers operating with 5V power supply offers enhanced immunity to interference and improved signal transmission stability, while maintaining low power consumption. These features make them highly suitable for industrial control and automation applications, particularly for use with analog sensors, operating at 5V, in high-interference environments. Additionally, to transmit the processed sensor data over a long distance and without interference, the 4–20 mA current loop is by far the dominant standard in the industrial segment. To minimize power consumption, the ICs used in current loop transmitter circuitry are usually powered by 3.3V. Therefore, to interface sensors and microcontrollers operating at 5V with a 4–20 mA current loop transmitter, a voltage level shifter is typically needed. The PIC32CM-PL10 microcontroller family is well-suited for these applications, as the on-chip Multi-Voltage I/O (MVIO) interface capability eliminates the need for external level shifters when interfacing the microcontroller with external ICs. It allows a subset of the I/O pins to be powered by a different I/O voltage domain, namely VDDIO2. Thus, the serial interface pins of the microcontroller used for interfacing with a 4–20 mA current loop transmitter can be powered by 3.3V through the VDDIO2 pin. 
+Microcontrollers operating with 5V power supply offer enhanced immunity to interference and improved signal transmission stability, while maintaining low-power consumption. These features make them highly suitable for industrial control and automation applications, particularly for use with analog sensors, operating at 5V, in high-interference environments. Additionally, to transmit the processed sensor data over a long distance and without interference, the 4–20 mA current loop is by far the dominant standard in the industrial segment. To minimize power consumption, the ICs used in current loop transmitter circuitry are usually powered by 3.3V. Therefore, to interface sensors and microcontrollers operating at 5V with a 4–20 mA current loop transmitter, a voltage level shifter is typically needed. The PIC32CM PL10 microcontroller (MCU) family is well-suited for these applications, as the on-chip Multi-Voltage I/O (MVIO) interface capability eliminates the need for external level shifters when interfacing the microcontroller with external ICs. It allows a subset of the I/O pins to be powered by a different I/O voltage domain, namely VDDIO2. Thus, the serial interface pins of the microcontroller used for interfacing with a 4–20 mA current loop transmitter can be powered by 3.3V through the VDDIO2 pin. 
 
-The PIC32CM PL10 family is built on the ARM® Cortex®-M0+ core, delivering efficient performance and low power consumption for embedded applications. This product family operates with up to 5V supply and features MVIO interface with multiple I/O pins powered by an alternative VDD pin. This capability allows direct interfacing with external ICs that operate at different voltage levels, without the need for external level shifters. As a result, hardware design is simplified and overall system costs are reduced.  
+The PIC32CM PL10 family-based on the Arm® Cortex®-M0+ processor-is designed for developers moving up from 8-bit MCUs while retaining the simplicity and peripheral structure they expect from Microchip. This product family operates with up to 5V supply and features MVIO interface with multiple I/O pins powered by an alternative V<sub>DD</sub> pin. This capability allows direct interfacing with external ICs that operate at different voltage levels, without the need for external level shifters. As a result, hardware design is simplified and overall system costs are reduced.  
 
-This code example demonstrates the 5V operating voltage and Multi-Voltage I/O (MVIO) features of the PIC32CM PL10 microcontroller family, which enable interfacing a temperature sensor with a 4–20 mA current loop transmitter operating at different voltage levels. The processed temperature sensor data is transmitted to a receiver through a 4–20 mA current loop. This code example was developed using both MPLAB X IDE and MPLAB tools for Visual Studio Code (VS Code). 
+This code example demonstrates the 5V operating voltage and Multi-Voltage I/O (MVIO) features of the PIC32CM PL10 microcontroller family, which enable interfacing a temperature sensor with a 4–20 mA current loop transmitter operating at different voltage levels. The processed temperature sensor data is transmitted to a receiver through a 4–20 mA current loop. This code example was developed using both MPLAB® X IDE and MPLAB tools for Visual Studio Code® (VS Code®). 
 
 ## Related Documentation
 
-- PIC32CM-PL10 Product Page (https://www.microchip.com/en-us/product/PIC32CM6408PL10048)
-- PIC32CM6408PL10048 Data Sheet (https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/PIC32CM6408PL10-028-032-048-064-DataSheet-DS40002667.pdf)
-- PIC32CM-PL10 Code Examples on Microchip Discover (https://mplab-discover.microchip.com/v2?dsl=pic32cm6408pl10048)
+- [PIC32CM-PL10 Product Page](https://www.microchip.com/en-us/product/PIC32CM6408PL10048)
+- [PIC32CM6408PL10048 Data Sheet](https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/PIC32CM6408PL10-028-032-048-064-DataSheet-DS40002667.pdf)
+- [PIC32CM-PL10 Code Examples on Microchip Discover](https://mplab-discover.microchip.com/v2?dsl=pic32cm6408pl10048)
 	
 ## Description
 
 <p align="center">
   <img width=auto height=auto src="images/blkdiagram.png">
-  <br>Figure 1: Block Diagram<br>
+  <br>**Figure 1.** Block Diagram<br>
 </p>
 
 This section outlines the implementation details for the code example, covering both the transmitter and receiver parts. 
 
-### 4-20mA Transmitter: 
-The PIC32CM6408PL10048 device serves as the main microcontroller and operates at 5V. The SHT-AN Click, featuring the SHT31 sensor, is used for temperature measurement and connects directly to an ADC input pin of the microcontroller. The Curiosity Nano Base for click boards offers expansion options for connecting both the microcontroller and the SHT-AN Click board. 
+### 4-20 mA Transmitter 
+The PIC32CM6408PL10048 device operates at 5V and serves as the main microcontroller. The SHT AN Click, featuring the SHT31 sensor, is used for temperature measurement and connects directly to an Analog-to-Digital (ADC) input pin of the microcontroller. The Curiosity Nano Base for Click boards™ offers expansion options for connecting both the microcontroller and the SHT-AN Click board™.
 
-Additionally, the EV34C35A DAC-Based 4–20 mA Current Loop evaluation board is integrated for reliable transmission of processed sensor data over longer distances. The 12-bit DAC module on the EV34C35A board receives the processed sensor data from the microcontroller through the SPI interface, which is then converted to an accurate 4–20 mA signal by the circuitry on the EV34C35A board. For more details about the operation of the EV34C35A board, refer to its user guide - [EV34C35A User Guide](https://ww1.microchip.com/downloads/aemDocuments/documents/MSLD/ProductDocuments/UserGuides/50003613A.pdf). Since the 12-bit DAC module operates at 3.3V while the PIC32CM6408PL10048 device operates at 5V, the configured SPI peripheral pins, supported by the MVIO interface, are powered externally with 3.3V through the VDDIO2 pin of the PIC32CM6408PL10048 device. With this configuration, the SPI peripheral pins on the PIC32CM6408PL10048 device operate at 3.3V and can interface directly with the 12-bit DAC module for the transmission of processed sensor data. 
+Additionally, the EV34C35A DAC-Based 4–20 mA Current Loop evaluation board is integrated for reliable transmission of processed sensor data over longer distances. The 12-bit Digital-to-Analog (DAC) module on the EV34C35A board receives the processed sensor data from the microcontroller through the Serial Peripheral Interface (SPI) interface, which is then converted to an accurate 4–20 mA signal by the circuitry on the EV34C35A board. For more details about the operation of the EV34C35A board, refer to its user guide. Since the 12-bit DAC module operates at 3.3V while the PIC32CM6408PL10048 device operates at 5V, the configured SPI peripheral pins, supported by the MVIO interface, are powered externally with 3.3V through the VDDIO2 pin of the PIC32CM6408PL10048 device. With this configuration, the SPI peripheral pins on the PIC32CM6408PL10048 device operate at 3.3V and can interface directly with the 12-bit DAC module for the transmission of processed sensor data.
 
-### 4-20mA Receiver: 
+### 4-20 mA Receiver 
 
-In this code example, the PIC16F17146 Curiosity Nano board functions as the receiver. For more details on the receiver part, please refer [4-20mA Current Loop Receiver code example](https://github.com/microchip-pic-avr-examples/pic16f17146-4-20-mA-receiver-mplab-mcc).  
+In this code example, the PIC16F17146 Curiosity Nano board functions as the receiver. For more details on the receiver part, refer to the 4–20 mA Current Loop Receiver code example.
  
 ## Hardware Used
 
 - [PIC32CM6408PL10048 Curiosity Nano Evaluation kit Board](https://www.microchip.com/en-us/development-tool/EV10P22A)
-- Curiosity Nano Base for Click boards™ [(AC164162)](https://www.microchip.com/en-us/development-tool/AC164162)
-- EV34C35A Board (https://www.microchip.com/en-us/tools-resources/reference-designs/dac-based-4-20-ma-current-loop-reference-design)
-- SHT-AN Click (https://www.mikroe.com/sht-an-click)
+- [Curiosity Nano Base for Click boards™ (AC164162)](https://www.microchip.com/en-us/development-tool/AC164162)
+- [EV34C35A Board](https://www.microchip.com/en-us/tools-resources/reference-designs/dac-based-4-20-ma-current-loop-reference-design)
+- [SHT AN Click](https://www.mikroe.com/sht-an-click)
 	 
-### EV34C35A Board:
+### EV34C35A Board
 	
 <p align="center">
 <img width=auto height=auto src="images/ev34c35aBoard.png">
-<br>Figure 2: EV34C35A Board<br>
+<br>**Figure 2.** EV34C35A Board<br>
 </p>
 
-The EV34C35A is a DAC-Based 4-20 mA Current Loop Evaluation Board is designed to demonstrate the performance of a 4-20 mA current loop using the MCP48CMD21 DAC. The board accepts a DAC voltage input and converts it to a current, ensuring a linear relationship between the input process variable and the output loop current. The sensor output, calculated by the host microcontroller, is provided to the current loop transmitter through the MCP48CMD21 12-bit DAC. For further information, please refer to this document - [(EV34C35A DAC-Based 4-20 mA Current Loop Evaluation Board User’s Guide)](https://ww1.microchip.com/downloads/aemDocuments/documents/MSLD/ProductDocuments/UserGuides/50003613A.pdf). 
+The EV34C35A is a DAC-based 4-20 mA Current Loop evaluation board is designed to demonstrate the performance of a 4-20 mA current loop using the MCP48CMD21 DAC. The board accepts a DAC voltage input and converts it to a current, ensuring a linear relationship between the input process variable and the output loop current. The sensor output, calculated by the host microcontroller, is provided to the current loop transmitter through the MCP48CMD21 12-bit DAC. For further information, refer to the [EV34C35A DAC-Based 4-20 mA Current Loop Evaluation Board User’s Guide](https://ww1.microchip.com/downloads/aemDocuments/documents/MSLD/ProductDocuments/UserGuides/50003613A.pdf). 
 	 
 ## Software Used
 
@@ -74,7 +74,7 @@ The EV34C35A is a DAC-Based 4-20 mA Current Loop Evaluation Board is designed to
 
 <p align="center">
   <img width=auto height=auto src="images/hardwareSetup.png">
-  <br>Figure 3: Hardware Setup<br>
+  <br>**Figure 3.** Hardware Setup<br>
 </p>
 
 **Connections between the PIC32CM6408PL10048 Transmitter and the EV34C35A Board**
@@ -83,8 +83,9 @@ The following table explains the connections between PIC32CM6408PL10048 Curiosit
  
 |PIC32CM6408PL10048 Cnano Board| Header J2 on EV34C35A Board|
 |:---------------:|:---------:|
-|PA10 (SDO)|Pin 8 (SDI)|
+|PA10 (MOSI)|Pin 8 (SDI)|
 |PA11 (SCK)|Pin 7 (SCK)|
+|PA09 (MISO)|Pin 6 (SDO)|
 |PA08 (GPIO)|Pin 5 (CS1)|
 |GND|Pin 2 (GND)|
 |VDDIO2|Pin 1 (3.3V)|
@@ -94,7 +95,7 @@ Since the ICs on the EV34C35A board are powered by 3.3V, the SPI pins of the PIC
 **Note:** Before powering the SPI pins through the VDDIO2 pin, ensure that resistor R110 is removed from the Curiosity Nano board. Failure to remove this resistor may result in permanent damage to the board.
 <p align="center">
   <img width=auto height=auto src="images/pl10Cnano.png">
-  <br>Figure 4: PIC32M6408PL10048 Curiosity Nano Board<br>
+  <br>**Figure 4.** PIC32M6408PL10048 Curiosity Nano Board<br>
 </p>
 
 **Connections between the PIC16F17146 Receiver and the EV34C35A Board**
@@ -165,7 +166,7 @@ All peripheral and clock configurations for this example are generated using MPL
 
 <p align="center">
 <img width=auto height=auto src="images/flowdiagram.png">
-<br>Figure 5: Application Flow Diagram<br>
+<br>**Figure 5.** Application Flow Diagram<br>
 </p>
 
 ## MPLAB® Data Visualizer
@@ -188,7 +189,7 @@ As described in the previous section, the MPLAB Data Visualizer tool is required
 By default, the MCU operates in a sleep mode, and its status is displayed in the terminal window. 
 <p align="center">
 <img width=auto height=auto src="images/demoOperation1.png">
-<br>Figure 6: MCU in Sleep Mode<br>
+<br>**Figure 6.** MCU in Sleep Mode<br>
 </p>
 
 Every 10 seconds, the device wakes up to measure the temperature. Based on the measured temperature, the current flowing through the loop is adjusted by setting the appropriate DAC value. 
@@ -198,7 +199,7 @@ Additionally, the on-board LED of the PIC32CM6408PL10048 Curiosity Nano board bl
 Upon waking, a message is displayed in the terminal window, showing the temperature reading and the corresponding DAC value. 
 <p align="center">
 <img width=auto height=auto src="images/demoOperation2.png">
-<br>Figure 7: Temperature and DAC Values Displayed on Terminal Window<br>
+<br>**Figure 7.** Temperature and DAC Values Displayed on Terminal Window<br>
 </p>
 
 The data transmitted from the transmitter is also displayed on the receiver. For further information on viewing the data on the receiver, please refer to the Demo Operation section of the [4-20mA Current Loop Receiver code example](https://github.com/microchip-pic-avr-examples/pic16f17146-4-20-mA-receiver-mplab-mcc)
