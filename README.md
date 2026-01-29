@@ -108,13 +108,13 @@ The VOUT pin of the Boost Click module is connected to the positive terminal of 
 It is recommended to use separate isolated power supplies, such as two independent USB power adapters or power banks, for each board. This approach helps prevent the formation of a common ground between the transmitter and receiver.
 
 **Note 2:** 
-As the EV34C35A Board (4 to 20 mA) is powered by the receiver, please make sure to power on the Receiver board before powering up the transmitter. This step should be performed after all hardware connections have been completed, as outlined in the Hardware Setup section.
+As the EV34C35A Board (4 to 20 mA) is powered by the receiver, make sure to power on the Receiver board before powering up the transmitter. This step needs to be performed after all hardware connections have been completed, as outlined in the _Hardware Setup_ section.
 
 ## Firmware Implementation
 
 The transmitter application firmware is developed on the PIC32CM6408PL10048 microcontroller and generated using MCC Harmony and MPLAB tools for VS Code. Additionally, the firmware is generated using MPLAB X IDE.  
 
-The microcontroller peripherals—ADC, RTC, SERCOM1-USART, SERCOM0-SPI, MVIO, Event System, and sleep modes are used to implement the transmitter firmware for the application. 
+The microcontroller peripherals ADC, RTC, SERCOM1-USART, SERCOM0-SPI, MVIO, Event System, and sleep modes are used to implement the transmitter firmware for the application. 
 
 The Real Time Clock (RTC) peripheral is configured to generate an interrupt every 10s, which is used as a trigger for the ADC to start the measurement. Using the Event System module, the RTC peripheral interrupt is configured as an event generator for the ADC peripheral to start sensor data measurement. The ADC peripheral is configured in Single-Ended mode with a sampling frequency of 250 kHz. The analog output from the temperature sensor is measured by the ADC and converted into a corresponding digital value. 
 
@@ -131,15 +131,15 @@ The conversion from temperature reading to DAC value is carried out using the fo
 `DAC_COUNT = (TEMP_READING-LOWEST_TEMP) * (DAC_COUNT_20mA- DAC_COUNT_4mA)/(HIGHEST_TEMP- LOWEST_TEMP) + DAC_COUNT_4mA`
 
 For this example,
-'LOWEST_TEMP' is set as 0 °C.
-'HIGHEST_TEMP' is set as 100 °C.
+`LOWEST_TEMP` is set as 0 °C.
+`HIGHEST_TEMP` is set as 100 °C.
 
 **Note:** If any other sensor is used at the transmitter side, remember to change macros in the 'main.c' file according to the sensor and its range. This should match with the receiver firmware for correct operation.
 <p align="center">
 <img width=auto height=auto src="images/temperature.png">
 </p>
 
-'DAC_COUN20mA' and 'DAC_COUNT4mA' are the DAC values required to set 20 mA and 4 mA of current, respectively. The _Transmitter Calibration_ section explains the procedure to find out these DAC values.
+`DAC_COUN20mA` and `DAC_COUNT4mA` are the DAC values required to set 20 mA and 4 mA of current, respectively. The _Transmitter Calibration_ section explains the procedure to find out these DAC values.
 
 ### Transmitter Calibration
 
@@ -184,7 +184,7 @@ All peripheral and clock configurations for this example are generated using MPL
 
 ## MPLAB® Data Visualizer
 
-Connect the hardware as outlined in the Hardware Setup section. For this demonstration, the MPLAB Data Visualizer software tool is required. Please follow the steps below to open the terminal window in the MPLAB Data Visualizer: 
+Connect the hardware as outlined in the _Hardware Setup_ section. For this demonstration, the MPLAB Data Visualizer software tool is required. Please follow the steps below to open the terminal window in the MPLAB Data Visualizer: 
 
 1. Launch the stand-alone MPLAB Data Visualizer application. 
 
