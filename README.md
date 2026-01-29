@@ -8,7 +8,7 @@
    </picture>
 </a>
 
-# Interfacing Industrial sensors with 4-20mA current loop transmitter using MVIO in the ARM® Cortex®-M0+ Based PIC32CM PL10 Microcontroller Family 
+# Interfacing Industrial Sensors with 4-20 mA Current Loop Transmitter Using MVIO in the ARM® Cortex®-M0+ Based PIC32CM PL10 Microcontroller Family 
 
 ## Introduction 
 
