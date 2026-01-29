@@ -64,7 +64,7 @@ The EV34C35A is a DAC-Based 4-20 mA Current Loop Evaluation Board is designed to
 - [MPLAB® XC32 Compiler 5.00](http://www.microchip.com/mplab/compilers) or newer
 - [MPLAB® Harmony v5.8.2](https://www.microchip.com/en-us/tools-resources/configure/mplab-harmony)
 - [MPLAB® Code Configurator (MCC) v5.6.3](https://www.microchip.com/mplab/mplab-code-configurator) or newer
-- MPLAB® Tools for VS Code® v1.2.0(https://www.microchip.com/en-us/tools-resources/develop/mplab-tools-vs-code) or newer
+- [MPLAB® Tools for VS Code® v1.2.0](https://www.microchip.com/en-us/tools-resources/develop/mplab-tools-vs-code) or newer
 - [MPLAB® Data Visualizer v1.5.2195](https://www.microchip.com/en-us/tools-resources/debug/mplab-data-visualizer) or newer
 - [Microchip PIC32CM-PL Series Device Support v1.0.313](https://packs.download.microchip.com/) or newer
 - CSP v3.25.0
@@ -94,7 +94,7 @@ Since the ICs on the EV34C35A board are powered by 3.3V, the SPI pins of the PIC
 **Note:** Before powering the SPI pins through the VDDIO2 pin, ensure that resistor R110 is removed from the Curiosity Nano board. Failure to remove this resistor may result in permanent damage to the board.
 <p align="center">
   <img width=auto height=auto src="images/pl10Cnano.png">
-  <br>Figure 3: PIC32M6408PL10048 Curiosity Nano Board<br>
+  <br>Figure 4: PIC32M6408PL10048 Curiosity Nano Board<br>
 </p>
 
 **Connections between the PIC16F17146 Receiver and the EV34C35A Board**
@@ -149,11 +149,19 @@ For the setup of this example, a DAC value of 135 for 4mA and a DAC value of 400
 <img width=auto height=auto src="images/dacMaxMinValue.png">
 </p>
 
+## Peripheral Configuration Summary
+All peripheral and clock configurations for this example are generated using MPLAB® Code Configurator (MCC) inside Visual Studio Code for the PIC32CM6408PL10 microcontroller. The peripheral configuration is as per the table below.
+
+|Sr. No.| Peripheral | Configuration | Usage |
+|--|--|--|--|
+| 1 | Clock Control |Clock Source - HFINTOSC<br>Frequency - 24 MHz<br>Divider - 1<br>Clock Tuning - Enabled<br>GCLK0 Channel 8 – Enabled (SERCOM1 - USART)<br>GCLK0 Channel 6 - Enabled (SERCOM0 - SPI)<br>GCLK0 Channel 1 - Enabled (EVSYS)| System Clock |
+| 2 | EVSYS| User List - ADC0_START-15<br>Enable Channel 0<br>Event Source - RTC_CMP_0<br>Path Selection - Asynchronous<br>Event Edge Detection - Rising Edge<br>Run In Standby Sleep Mode - Enabled<br>Event USER Settings - Channel 0 - ADC0_START Channel Selction<br>|Used for waking up the device from Sleep.RTC_Cmp trigger is Event Gnerator and ADC_Start is Event User|
+| 3 | ADC0|Disable Voltage Pump<br>Select Timebase Time - 6<br>Select Operation Mode - Burst mode with accumulation<br>Select Prescaler - APB clock divided by 5<br>Sample Length - 5<br>Select Reference - Internal Reference 2.5V<br>Conversion Trigger - HW Event Trigger<br>Start Event Input - Enabled on Rising Edge<br>Conversion Start Type - Start Conversion when event is received by the ADC<br>Channel Configuration - Positive Input - ADC AIN26 PIN<br>Result Resolution - 12-bit ADC Result<br>Enable Result Ready Interrupt<br>Result Scaling - Accumulated ADC result is averaged and righ adjusted<br>Accumulated Samples - 64 samples|ADC measures the temperature sensor data and converts it into a digital value|
 ## Application Flow Diagram
 
 <p align="center">
 <img width=auto height=auto src="images/flowdiagram.png">
-<br>Figure 4: Application Flow Diagram<br>
+<br>Figure 5: Application Flow Diagram<br>
 </p>
 
 ## MPLAB® Data Visualizer
@@ -176,16 +184,17 @@ As described in the previous section, the MPLAB Data Visualizer tool is required
 By default, the MCU operates in a sleep mode, and its status is displayed in the terminal window. 
 <p align="center">
 <img width=auto height=auto src="images/demoOperation1.png">
-<br>Figure 5: MCU in Sleep Mode<br>
+<br>Figure 6: MCU in Sleep Mode<br>
 </p>
 
 Every 10 seconds, the device wakes up to measure the temperature. Based on the measured temperature, the current flowing through the loop is adjusted by setting the appropriate DAC value. 
+
 Additionally, the on-board LED of the PIC32CM6408PL10048 Curiosity Nano board blinks every 10 seconds. 
 
 Upon waking, a message is displayed in the terminal window, showing the temperature reading and the corresponding DAC value. 
 <p align="center">
 <img width=auto height=auto src="images/demoOperation2.png">
-<br>Figure 6: Temperature and DAC Values Displayed on Terminal Window<br>
+<br>Figure 7: Temperature and DAC Values Displayed on Terminal Window<br>
 </p>
 
 The data transmitted from the transmitter is also displayed on the receiver. For further information on viewing the data on the receiver, please refer to the Demo Operation section of the [4-20mA Current Loop Receiver code example](https://github.com/microchip-pic-avr-examples/pic16f17146-4-20-mA-receiver-mplab-mcc)
