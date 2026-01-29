@@ -155,8 +155,12 @@ All peripheral and clock configurations for this example are generated using MPL
 |Sr. No.| Peripheral | Configuration | Usage |
 |--|--|--|--|
 | 1 | Clock Control |Clock Source - HFINTOSC<br>Frequency - 24 MHz<br>Divider - 1<br>Clock Tuning - Enabled<br>GCLK0 Channel 8 – Enabled (SERCOM1 - USART)<br>GCLK0 Channel 6 - Enabled (SERCOM0 - SPI)<br>GCLK0 Channel 1 - Enabled (EVSYS)| System Clock |
-| 2 | EVSYS| User List - ADC0_START-15<br>Enable Channel 0<br>Event Source - RTC_CMP_0<br>Path Selection - Asynchronous<br>Event Edge Detection - Rising Edge<br>Run In Standby Sleep Mode - Enabled<br>Event USER Settings - Channel 0 - ADC0_START Channel Selction<br>|Used for waking up the device from Sleep.RTC_Cmp trigger is Event Gnerator and ADC_Start is Event User|
+| 2 | EVSYS| User List - ADC0_START<br>Enable Channel 0<br>Event Source - RTC_CMP_0<br>Path Selection - Asynchronous<br>Event Edge Detection - Rising Edge<br>Run In Standby Sleep Mode - Enabled<br>Event USER Settings - Channel 0 - ADC0_START Channel Selction<br>|Used for waking up the device from Sleep.RTC_Cmp trigger is Event Gnerator and ADC_Start is Event User|
 | 3 | ADC0|Disable Voltage Pump<br>Select Timebase Time - 6<br>Select Operation Mode - Burst mode with accumulation<br>Select Prescaler - APB clock divided by 5<br>Sample Length - 5<br>Select Reference - Internal Reference 2.5V<br>Conversion Trigger - HW Event Trigger<br>Start Event Input - Enabled on Rising Edge<br>Conversion Start Type - Start Conversion when event is received by the ADC<br>Channel Configuration - Positive Input - ADC AIN26 PIN<br>Result Resolution - 12-bit ADC Result<br>Enable Result Ready Interrupt<br>Result Scaling - Accumulated ADC result is averaged and righ adjusted<br>Accumulated Samples - 64 samples|ADC measures the temperature sensor data and converts it into a digital value|
+| 4 | RTC|RTC Count Sync Enabled<br>Operation Mode - 32-bit Counter mode<br>RTC Prescaler - DIV1<br>Compare Value - 0x2710 (10sec)<br>Clear on Compare Match Enabled<br>Compare 0 Event Output Enable| RTC is configured to generata a compare interrupt for every 10sec|
+| 5 | SERCOM0|Operaion Mode - SPI Master<br>Enable Operaion in Standby mode<br>SPI Data Out Pad - PAD0=D0,PAD1=SCK,PAD2=SS<br>SPI Data In Pad - SERCOM PAD3 is used as Data Input<br>SPI Speed = 1MHz|SPI is used to transmit 24-bit data |
+| 6 | SERCOM1|Operation Mode - USART with internal clock<br>Baud Rate - 115200<br>Character Size - 8-bits|USART is used to dispaly the data on terminal window|
+
 ## Application Flow Diagram
 
 <p align="center">
