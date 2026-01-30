@@ -67,7 +67,7 @@
 // *****************************************************************************
 uint32_t result = 0;
 uint16_t TX4_20mA_dacCount = 0;
-volatile bool adcConvCompleteInterrupt = 0;
+volatile bool adcConvCompleteInterrupt = false;
 uint16_t SHT_temperatureReading = 0;
 bool sleeping = false;
 
@@ -129,7 +129,7 @@ int main(void) {
 
             //To indicate MCU is in Active mode
             LED_ON();
-            printf("\n\rWakeUp\n");
+            printf("\n\rWakeup\n");
 
             //read temperature from sensor
             SHT_temperatureReading = SHT_GetTemperature();
@@ -219,7 +219,7 @@ void SHT_Reset(void) {
  * @return void
  */
 void ADC_ResultReadyCallback(uint32_t status, uintptr_t context) {
-    adcConvCompleteInterrupt = 1;
+    adcConvCompleteInterrupt = true;
 }
 
 /**
