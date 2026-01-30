@@ -7,7 +7,7 @@
         "version": "1.0.0",
         "displayName": "Interfacing Industrial sensors with 4-20mA current loop transmitter using MVIO in the PIC32CM PL10 Microcontroller Family ",
         "projectName": "pic32cm-pl10-mvio-interfacing-industrial-sensor-4-20ma-tx-vscode",
-        "shortDescription": "This code example demonstrates how the PIC32CM PL10 microcontrollers5V toleranceandMulti-Voltage I/O (MVIO)feature enable direct interfacing with both a temperature sensor and a 420 mA industrial sensor.",
+        "shortDescription": "This example, developed on PIC32CM-PL10 CNano, highlights use of MVIO feature in the PIC32CM-PL10 family and 5V operation of MCUs for industrial applications that involve analog sensors operating at a different voltage than 4-20mA current loop transmitter.",
         "ide": [
             {
                 "name": "MPLAB X",
